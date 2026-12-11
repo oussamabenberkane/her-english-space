@@ -1,15 +1,16 @@
 import Link from "next/link";
+import { Monogram, Wordmark } from "@/components/logo";
 
 export function Brand() {
-  return <Link className="brand" href="/" aria-label="Her English Space home"><span>HER</span><em>english</em><span>SPACE</span></Link>;
+  return <Link className="brand" href="/" aria-label="Her English Space home"><Monogram className="brand-mark" /><Wordmark /></Link>;
 }
 
 export function PublicHeader() {
-  return <header className="site-header"><div className="header-inner"><Brand /><nav className="desktop-nav" aria-label="Main navigation"><Link href="/offerings">Explore programs</Link><Link href="/about">About</Link><Link href="/help">Help</Link></nav><Link className="button button-small" href="/sign-in">Sign in</Link></div></header>;
+  return <header className="site-header"><div className="header-inner"><Brand /><nav className="desktop-nav" aria-label="Main navigation"><Link href="/offerings">Programs</Link><Link href="/about">About</Link><Link href="/help">Help</Link></nav><Link className="button button-small" href="/sign-in">Sign in</Link></div></header>;
 }
 
 export function PublicFooter() {
-  return <footer className="site-footer"><div className="footer-inner"><Brand /><p>A space to learn, connect and grow.</p><nav aria-label="Footer navigation"><Link href="/offerings">Programs</Link><Link href="/about">About</Link><Link href="/help">Help and contact</Link></nav></div></footer>;
+  return <footer className="site-footer"><div className="footer-inner"><Brand /><p>A space to learn, connect &amp; grow.</p><nav aria-label="Footer navigation"><Link href="/offerings">Programs</Link><Link href="/about">About</Link><Link href="/help">Help and contact</Link></nav><span className="handle">@herenglishspace</span></div></footer>;
 }
 
 export function PublicShell({ children }: { children: React.ReactNode }) {

@@ -1,13 +1,14 @@
 import Link from "next/link";
 
+// Order and wording follow the public Instagram program carousel (see content/verified/ledger.md).
 export const programAreas = [
-  { title: "English education", summary: "Structured learning experiences to help you improve your English.", topics: ["Online English courses", "Grammar workshops", "Vocabulary development", "Pronunciation workshops", "Academic and everyday English"] },
-  { title: "Language and communication", summary: "Develop your English through interactive experiences.", topics: ["Speaking clubs", "Conversation practice groups", "Writing clubs", "Listening sessions", "Reading clubs"] },
-  { title: "Personal and professional development", summary: "Growth beyond language.", topics: ["Public speaking workshops", "Communication skills", "Confidence building", "Leadership and soft skills", "Personal development sessions"] },
+  { title: "Language and communication", summary: "Develop your English through interactive and engaging experiences.", topics: ["Speaking clubs", "Conversation practice groups", "Writing clubs", "Listening sessions", "Reading clubs"], closing: "Express yourself. Find your voice." },
+  { title: "English education", summary: "Structured learning experiences designed to help you improve your English.", topics: ["Online English courses", "Grammar workshops", "Vocabulary development", "Pronunciation workshops", "Academic and everyday English"], closing: "Learn with purpose. Progress with confidence." },
+  { title: "Personal and professional development", summary: "Because growth goes beyond language.", topics: ["Public speaking workshops", "Communication skills", "Confidence building", "Leadership and soft skills", "Personal development sessions"], closing: "Build confidence. Discover your potential." },
 ] as const;
 
 export function ProgramAreas() {
-  return <div className="program-grid">{programAreas.map((area) => <section className="program-area" key={area.title}><h2>{area.title}</h2><p>{area.summary}</p><ul>{area.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul></section>)}</div>;
+  return <div className="program-grid">{programAreas.map((area) => <section className="program-area" key={area.title}><h2>{area.title}</h2><p className="program-summary">{area.summary}</p><ul>{area.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul><p className="program-closing">{area.closing}</p></section>)}</div>;
 }
 
 export function NoOfferings() {
