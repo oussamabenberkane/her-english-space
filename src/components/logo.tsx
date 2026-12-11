@@ -25,9 +25,7 @@ export function Monogram({ className }: { className?: string }) {
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={`wordmark ${className ?? ""}`}>
-      <b>HER</b>
-      <i>english</i>
-      <b>SPACE</b>
+      Her <i>English</i> Space<small>LEARN · CONNECT · GROW</small>
     </span>
   );
 }

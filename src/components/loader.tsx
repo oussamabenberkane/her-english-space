@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { INTRO_KEY, Monogram, Wordmark } from "@/components/logo";
+import { INTRO_KEY, Monogram } from "@/components/logo";
 
-const SHOW_MS = 2000;
-const LEAVE_MS = 600;
+const SHOW_MS = 650;
+const LEAVE_MS = 450;
 
-/** Intentional 2s brand intro, shown once per browser session on first load. */
+/** Brief brand intro (monogram pop, then fade), shown once per browser session. */
 export function Loader() {
   const [phase, setPhase] = useState<"show" | "leave" | "gone">("show");
 
@@ -26,11 +26,7 @@ export function Loader() {
   if (phase === "gone") return null;
   return (
     <div className={`loader${phase === "leave" ? " loader-leave" : ""}`} role="status" aria-label="Loading Her English Space">
-      <div className="loader-stage">
-        <Monogram className="loader-mark" />
-        <Wordmark className="loader-word" />
-        <span className="loader-bar" aria-hidden="true" />
-      </div>
+      <Monogram className="loader-mark" />
     </div>
   );
 }
