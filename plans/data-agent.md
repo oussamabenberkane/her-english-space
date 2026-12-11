@@ -2,7 +2,7 @@
 
 ## Architecture
 
-Create an independent HerEnglishSpace application, using Darso's Next.js, Supabase, and Django structure only as a reference. Select the exact backend split during implementation based on the smallest reliable design for role permissions, bookings, messaging, and admin operations. Keep environment files and credentials out of Git.
+Create an independent HerEnglishSpace application, using Darso's Next.js and Django structure only as a reference. Backend decision: Next.js route handlers and `src/server` on Vercel with Neon Postgres and Auth.js (Google). Select the remaining split during implementation based on the smallest reliable design for role permissions, bookings, messaging, and admin operations. Keep environment files and credentials out of Git.
 
 ## Data model
 

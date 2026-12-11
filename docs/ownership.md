@@ -3,7 +3,7 @@
 | Owner | Exclusive edit area | Coordinate before editing |
 | --- | --- | --- |
 | Repository/scaffold chat | Root config (`package.json`, lockfile, `tsconfig.json`, `.gitignore`, `.env.example`), `src/contracts`, `docs/architecture.md`, `docs/ownership.md` | All changes after handoff |
-| Data/backend chat | `supabase/**`, `src/server/**`, `src/app/api/**`, backend tests | Contract types and root dependencies |
+| Data/backend chat | `db/**`, `scripts/**`, `vercel.json`, `src/server/**`, `src/app/api/**`, backend tests | Contract types and root dependencies |
 | Frontend chat | `src/app/**` except `src/app/api/**`, `src/components/**`, `src/styles/**`, frontend tests | Contract types and root dependencies |
 | Content/launch chat | `content/verified/**` (source ledger), `content/approved/**` (future publication content), `docs/content/**`, `docs/operations/**` | Public claims, seeds, and launch configuration |
 

@@ -3,14 +3,14 @@
 ## Selected foundation
 
 - One Next.js App Router application using TypeScript. `src/app` hosts pages and route handlers; `src/server` hosts server-only business operations.
-- A separate HerEnglishSpace Supabase project provides Google OAuth, PostgreSQL, and storage. No Darso credentials, records, or assets are reused.
-- The server owns privileged operations and checks roles. PostgreSQL policies protect direct data access. Booking capacity and expiry are enforced transactionally in the database.
+- Vercel hosts the app and a Neon Postgres database holds the data (`db/migrations`, applied with `npm run db:migrate`). Google sign-in uses Auth.js with database sessions. No Darso credentials, records, or assets are reused.
+- The browser never talks to the database. Route handlers in `src/app/api` check the caller's role and active status (`src/server/access.ts`) and reject cross-origin mutations, then call `src/server` operations that run in transactions with `SELECT ... FOR UPDATE`. Booking capacity is enforced by locking the session row; expired holds never count toward capacity, whether or not the daily cron has run.
 - UI and server exchange the shapes in `src/contracts/domain.ts`. The contracts are a starting agreement; coordinate changes before altering fields or status strings.
 - No public listing, price, schedule, payment instruction, or policy is seeded without verified source evidence or owner approval.
 
 ## Operation boundary
 
-The data/backend owner defines implementations in `src/server`, `src/app/api`, and `supabase`. The frontend owner calls those operations and owns page/components in `src/app` outside `api`, `src/components`, and `src/styles`. Avoid direct Supabase mutations from client components. Keep service-role credentials server-only.
+The data/backend owner defines implementations in `src/server`, `src/app/api`, `db`, and `scripts`. The frontend owner calls those operations and owns page/components in `src/app` outside `api`, `src/components`, and `src/styles`. Client components call only the API routes. Keep `DATABASE_URL` and auth secrets server-only.
 
 Initial operations to agree before UI integration:
 
