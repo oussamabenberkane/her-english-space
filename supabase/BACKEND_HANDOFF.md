@@ -28,7 +28,7 @@ Public offerings, bookings, sessions, and profile endpoints return the shared ca
 
 ## Invitation and first admin
 
-New Supabase auth users start as students. Configure **Google as the only enabled provider** in the new project. After the owner's first Google sign-in, an operator with the new project's service-role credentials invokes `bootstrap_first_admin(user_uuid)` once through a server-side SQL session or REST RPC. It rejects a second bootstrap. Do not expose this operation through the app. Thereafter admins issue one-use invitations; the recipient signs in with a verified matching email and accepts the token. The API returns raw invitation tokens only once and does not email them.
+New Supabase auth users start as students. Configure **Google as the only enabled provider** in the new project. After the owner's first Google sign-in, an operator with the new project's service-role credentials invokes `bootstrap_first_admin(user_uuid)` once through the Supabase REST RPC using the service-role bearer token in a trusted operator environment. It rejects a second bootstrap. Do not expose this operation through the app. Thereafter admins issue one-use invitations; the recipient signs in with a verified matching email and accepts the token. The API returns raw invitation tokens only once and does not email them.
 
 ## Database verification when the project is available
 
