@@ -28,7 +28,7 @@ export default function Home() {
           </div>
           <div className="visual">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="photo" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="Friends spending time together outdoors" fetchPriority="high" />
+            <img className="photo" src="https://images.pexels.com/photos/3810788/pexels-photo-3810788.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Women learning together and sharing notes around a table" fetchPriority="high" />
             <svg className="spark" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M50 0Q50 50 100 50Q50 50 50 100Q50 50 0 50Q50 50 50 0Z" /><circle cx="83" cy="17" r="5" /></svg>
             <div className="float"><small>A little reminder</small>Your voice matters.</div>
           </div>
