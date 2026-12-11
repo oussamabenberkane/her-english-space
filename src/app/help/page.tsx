@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { Notice, PageIntro, PublicShell } from "@/components/site";
+export const metadata: Metadata = { title: "Help and contact" };
+export default function Help() { return <PublicShell><div className="section-wrap narrow"><PageIntro title="Help and contact"><p>Find answers about programs and booking.</p></PageIntro><div className="faq"><h2>When can I book?</h2><p>Bookings open when a program and its sessions are published. Available times will be shown on the program page.</p><h2>How does payment work?</h2><p>Payment details and status will be shown with a reservation when those instructions are approved.</p></div><Notice title="Contact details coming soon"><span>A verified contact method has not been added to this site yet.</span></Notice></div></PublicShell>; }
