@@ -12,11 +12,13 @@ export async function GET(request: NextRequest, context: Context) {
       return ok(await rpc("list_public_offerings", null, {}));
     }
     if (path.length === 3 && path[0] === "offerings" && path[2] === "sessions") {
-      return ok(await rpc("list_public_sessions", null, { p_offering_id: uuidField(path[1]) }));
+      const rows = await rpc("list_public_sessions", null, { p_offering_id: uuidField(path[1]) }) as Record<string, unknown>[];
+      return ok(rows.map((r) => ({ id: r.id, offeringId: r.offering_id, startsAt: r.starts_at, endsAt: r.ends_at, timezone: r.timezone, capacity: r.capacity, availableSeats: r.available_seats, locationOrMethod: r.location_or_method })));
     }
     if (path.length === 1 && path[0] === "bookings") {
       requireToken(request);
-      return ok(await db("bookings?select=id,student_id,session_id,status,reserved_at,expires_at,confirmed_at&order=reserved_at.desc", token));
+      const rows = await db("bookings?select=id,student_id,session_id,status,reserved_at,expires_at,confirmed_at&order=reserved_at.desc", token) as Record<string, unknown>[];
+      return ok(rows.map(bookingWire));
     }
     if (path.length === 3 && path[0] === "conversations" && path[2] === "messages") {
       requireToken(request);
@@ -24,7 +26,8 @@ export async function GET(request: NextRequest, context: Context) {
     }
     if (path.length === 2 && path[0] === "auth" && path[1] === "profile") {
       requireToken(request);
-      return ok(await rpc("current_profile", token, {}));
+      const row = await rpc("current_profile", token, {}) as Record<string, unknown>;
+      return ok({ id: row.id, displayName: row.display_name, avatarUrl: row.avatar_url, role: row.role, status: row.status });
     }
     throw new Error("NOT_FOUND");
   } catch (error) { return errorResponse(error); }
@@ -36,15 +39,15 @@ export async function POST(request: NextRequest, context: Context) {
     const token = requireToken(request);
     const body = await readBody(request);
     if (path.length === 1 && path[0] === "bookings") {
-      return ok(await rpc("reserve_session", token, { p_session_id: uuidField(body.sessionId) }));
+      return ok(bookingWire(await rpc("reserve_session", token, { p_session_id: uuidField(body.sessionId) }) as Record<string, unknown>));
     }
     if (path.length === 3 && path[0] === "bookings" && path[2] === "confirm-payment") {
-      return ok(await rpc("confirm_payment", token, {
+      return ok(bookingWire(await rpc("confirm_payment", token, {
         p_booking_id: uuidField(path[1]), p_reference: stringField(body.reference, 200),
         p_amount_minor: typeof body.amountMinor === "number" ? body.amountMinor : null,
         p_currency: typeof body.currency === "string" ? body.currency : null,
         p_method: typeof body.method === "string" ? body.method : null,
-      }));
+      }) as Record<string, unknown>));
     }
     if (path.length === 1 && path[0] === "offerings") {
       const type = stringField(body.type, 20);
@@ -79,4 +82,8 @@ export async function POST(request: NextRequest, context: Context) {
     }
     throw new Error("NOT_FOUND");
   } catch (error) { return errorResponse(error); }
+}
+
+function bookingWire(r: Record<string, unknown>) {
+  return { id: r.id, studentId: r.student_id, sessionId: r.session_id, status: r.status, reservedAt: r.reserved_at, expiresAt: r.expires_at, confirmedAt: r.confirmed_at };
 }
