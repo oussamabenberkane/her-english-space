@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Role } from "@/contracts/domain";
 import { Brand } from "@/components/site";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { PortalLive } from "@/components/portal-live";
 
 type Area = { label: string; href: string; description: string; emptyTitle: string; emptyBody: string };
@@ -33,5 +34,5 @@ const areas: Record<Role, Area[]> = {
 export function PortalPage({ role, section }: { role: Role; section?: string }) {
   const navigation = areas[role];
   const current = navigation.find((area) => area.href === `/${role}${section ? `/${section}` : ""}`) ?? navigation[0];
-  return <div className="portal"><a className="skip-link" href="#portal-content">Skip to content</a><aside className="portal-sidebar"><Brand /><p className="portal-role">{role === "student" ? "Student space" : role === "teacher" ? "Teacher space" : "Admin space"}</p><nav aria-label={`${role} navigation`}>{navigation.map((area) => <Link key={area.href} href={area.href} aria-current={area.href === current.href ? "page" : undefined}>{area.label}</Link>)}</nav><Link className="back-link" href="/">Visit public site</Link></aside><div className="portal-main"><header className="portal-top"><span>Her English Space</span><Link href="/sign-in">Sign in</Link></header><main id="portal-content"><div className="portal-intro"><h1>{current.label}</h1><p>{current.description}</p></div><PortalLive role={role} section={section} emptyTitle={current.emptyTitle} emptyBody={current.emptyBody} /></main></div></div>;
+  return <div className="portal"><a className="skip-link" href="#portal-content">Skip to content</a><aside className="portal-sidebar"><Brand /><p className="portal-role">{role === "student" ? "Student space" : role === "teacher" ? "Teacher space" : "Admin space"}</p><nav aria-label={`${role} navigation`}>{navigation.map((area) => <Link key={area.href} href={area.href} aria-current={area.href === current.href ? "page" : undefined}>{area.label}</Link>)}</nav><Link className="back-link" href="/">Visit public site</Link></aside><div className="portal-main"><header className="portal-top"><span>Her English Space</span><div className="top-actions"><ThemeToggle /><Link href="/sign-in">Sign in</Link></div></header><main id="portal-content"><div className="portal-intro"><h1>{current.label}</h1><p>{current.description}</p></div><PortalLive role={role} section={section} emptyTitle={current.emptyTitle} emptyBody={current.emptyBody} /></main></div></div>;
 }

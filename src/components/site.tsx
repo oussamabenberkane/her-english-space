@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Monogram, Wordmark } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Brand() {
   return <Link className="brand" href="/" aria-label="Her English Space home"><Monogram className="brand-mark" /><Wordmark /></Link>;
 }
 
 export function PublicHeader() {
-  return <header className="site-header"><div className="header-inner"><Brand /><nav className="desktop-nav" aria-label="Main navigation"><Link href="/offerings">Programs</Link><Link href="/about">About</Link><Link href="/help">Help</Link></nav><Link className="button button-small" href="/sign-in">Sign in</Link></div></header>;
+  return <header className="site-header"><div className="header-inner"><Brand /><nav className="desktop-nav" aria-label="Main navigation"><Link href="/offerings">Programs</Link><Link href="/about">About</Link><Link href="/help">Help</Link></nav><div className="header-actions"><ThemeToggle /><Link className="button button-small" href="/sign-in">Sign in</Link></div></div></header>;
 }
 
 export function PublicFooter() {

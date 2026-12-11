@@ -8,3 +8,4 @@ coverage/
 !.env.example
 content/instagram/
 .DS_Store
+.playwright-mcp/
