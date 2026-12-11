@@ -26,10 +26,6 @@ export async function GET(request: NextRequest, context: Context) {
     if (route === "notifications") return listNotifications(await requireActor(undefined, { allowSuspended: true }));
     if (route === "bookings") return (await listBookings(await requireActor(undefined, { allowSuspended: true }))).map(bookingWire);
     if (path.length === 3 && path[0] === "conversations" && path[2] === "messages") return threadMessages(await requireActor(), uuidField(path[1]));
-    if (route === "auth/profile") {
-      const actor = await requireActor(undefined, { allowSuspended: true });
-      return { id: actor.id, displayName: actor.displayName, avatarUrl: actor.avatarUrl, role: actor.role, status: actor.status };
-    }
     throw new AppError("NOT_FOUND");
   });
 }

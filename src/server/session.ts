@@ -1,12 +1,12 @@
+import { auth } from "@/auth";
 import { AppError } from "@/server/db";
 
 export type SessionUser = { id: string };
 
-/**
- * Identity of the signed-in user for the current request.
- * TODO(Task 7): replace with the Auth.js cookie session (`auth()`), returning the users.id.
- * Until then every authenticated endpoint answers UNAUTHENTICATED.
- */
+/** Identity of the signed-in user, from the Auth.js session cookie. Throws UNAUTHENTICATED when there is none. */
 export async function requireUser(): Promise<SessionUser> {
-  throw new AppError("UNAUTHENTICATED");
+  const session = await auth();
+  const id = session?.user?.id;
+  if (!id) throw new AppError("UNAUTHENTICATED");
+  return { id };
 }

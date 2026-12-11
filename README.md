@@ -2,11 +2,22 @@
 
 Next.js application for students, teachers, and admins, hosted on Vercel with a Neon Postgres database. The approved scope is in [`plans/`](plans/); API details and verification steps are in [`docs/api.md`](docs/api.md).
 
+## Google sign-in setup
+
+Sign-in uses Auth.js with Google only. Only Google accounts whose email Google reports as verified can sign in.
+
+1. In Google Cloud Console, create a project for HerEnglishSpace (separate from any other app), configure the OAuth consent screen, then create an **OAuth client ID** of type *Web application*.
+2. Add these **Authorized redirect URIs**:
+   - `http://localhost:3000/api/auth/callback/google`
+   - `https://<your-vercel-domain>/api/auth/callback/google` (add every production or custom domain you use; Vercel preview URLs change per deployment and need their own entry or a fixed preview domain)
+3. Put the client ID and secret in `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` (`.env.local` locally, Vercel project settings in production) and set `AUTH_SECRET` (`npx auth secret`). Never commit them. Vercel needs no `AUTH_URL`; with `next start` outside Vercel, set `AUTH_TRUST_HOST=true`.
+4. Sessions live in Neon (`sessions` table) and travel only in an HttpOnly cookie. Google's access, refresh and ID tokens are not stored.
+
 ## Run locally
 
 1. Use Node.js 22 or newer (the Neon driver relies on the built-in WebSocket) and run `npm install`.
 2. Create a Neon project (any region near your Vercel region). Copy its **pooled** connection string.
-3. Copy `.env.example` to `.env.local` and fill `DATABASE_URL`, `AUTH_SECRET` (`npx auth secret`), `CRON_SECRET` (any long random string) and `NEXT_PUBLIC_SITE_URL`. `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` are used by Google sign-in. Never commit `.env.local`.
+3. Copy `.env.example` to `.env.local` and fill `DATABASE_URL`, `AUTH_SECRET` (`npx auth secret`), `CRON_SECRET` (any long random string) and `NEXT_PUBLIC_SITE_URL`. Also fill `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` (see Google sign-in setup above). Never commit `.env.local`.
 4. Create the tables: `npm run db:migrate`. It applies `db/migrations/*.sql` in order, once each, and is safe to re-run.
 5. Run `npm run dev` and open `http://localhost:3000`. Use `npm run typecheck` and `npm run build` for local checks.
 

@@ -1,13 +1,14 @@
+import { signIn, signOut as authSignOut } from "next-auth/react";
 import type { ApiResult, Profile } from "@/contracts/domain";
+import { safeReturnTo } from "@/components/return-to";
 
-/** Same-origin cookie requests: the session cookie is HttpOnly, so the browser never handles a token. */
+/** Same-origin cookie requests: the Auth.js session cookie is HttpOnly, so the browser never handles a token. */
 export async function startGoogleSignIn(returnTo = "/student") {
-  void returnTo;
-  throw new Error("Google sign-in is not connected yet.");
+  await signIn("google", { redirectTo: safeReturnTo(returnTo) });
 }
 
 export async function signOut() {
-  window.dispatchEvent(new Event("hes-auth-change"));
+  try { await authSignOut({ redirect: false }); } finally { window.dispatchEvent(new Event("hes-auth-change")); }
 }
 
 export class RequestError extends Error { constructor(message: string, public code: string) { super(message); } }
