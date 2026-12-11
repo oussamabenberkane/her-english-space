@@ -11,6 +11,19 @@ export async function GET(request: NextRequest, context: Context) {
     if (path.length === 1 && path[0] === "offerings") {
       return ok(await rpc("list_public_offerings", null, {}));
     }
+    if (path.length === 2 && path[0] === "teacher" && path[1] === "offerings") {
+      requireToken(request);
+      const profile = await rpc("current_profile", token, {}) as Record<string, unknown>;
+      return ok(await db(`offerings?teacher_id=eq.${uuidField(profile.id)}&select=id,type,title,description,status,image_url,source_url,verification_notes,created_at,updated_at&order=created_at.desc`, token));
+    }
+    if (path.length === 2 && path[0] === "admin" && path[1] === "submissions") {
+      requireToken(request);
+      return ok(await rpc("admin_submissions", token, {}));
+    }
+    if (path.length === 1 && path[0] === "notifications") {
+      requireToken(request);
+      return ok(await db("notifications?select=id,event_type,linked_id,created_at,read_at&order=created_at.desc&limit=100", token));
+    }
     if (path.length === 3 && path[0] === "offerings" && path[2] === "sessions") {
       const rows = await rpc("list_public_sessions", null, { p_offering_id: uuidField(path[1]) }) as Record<string, unknown>[];
       return ok(rows.map((r) => ({ id: r.id, offeringId: r.offering_id, startsAt: r.starts_at, endsAt: r.ends_at, timezone: r.timezone, capacity: r.capacity, availableSeats: r.available_seats, locationOrMethod: r.location_or_method })));
@@ -28,6 +41,28 @@ export async function GET(request: NextRequest, context: Context) {
       requireToken(request);
       const row = await rpc("current_profile", token, {}) as Record<string, unknown>;
       return ok({ id: row.id, displayName: row.display_name, avatarUrl: row.avatar_url, role: row.role, status: row.status });
+    }
+    throw new Error("NOT_FOUND");
+  } catch (error) { return errorResponse(error); }
+}
+
+export async function PATCH(request: NextRequest, context: Context) {
+  try {
+    const path = (await context.params).path;
+    const token = requireToken(request);
+    const body = await readBody(request);
+    if (path.length === 2 && path[0] === "offerings") {
+      return ok(await rpc("update_offering", token, { p_offering_id: uuidField(path[1]), p_title: stringField(body.title, 180), p_description: typeof body.description === "string" ? body.description : "", p_source_url: typeof body.sourceUrl === "string" ? body.sourceUrl : null, p_verification_notes: typeof body.verificationNotes === "string" ? body.verificationNotes : null }));
+    }
+    if (path.length === 2 && path[0] === "sessions") {
+      const cancel = body.cancel === true;
+      const startsAt = cancel ? new Date().toISOString() : stringField(body.startsAt, 50);
+      const endsAt = cancel ? new Date().toISOString() : stringField(body.endsAt, 50);
+      if (!cancel && (!Number.isFinite(Date.parse(startsAt)) || !Number.isFinite(Date.parse(endsAt)) || !Number.isInteger(body.capacity))) throw new Error("VALIDATION");
+      return ok(await rpc("update_session", token, { p_session_id: uuidField(path[1]), p_starts_at: startsAt, p_ends_at: endsAt, p_timezone: cancel ? "UTC" : stringField(body.timezone, 100), p_capacity: cancel ? 1 : body.capacity, p_location_or_method: typeof body.locationOrMethod === "string" ? body.locationOrMethod : null, p_cancel: cancel }));
+    }
+    if (path.length === 2 && path[0] === "notifications" && path[1] === "read") {
+      return ok(await rpc("mark_notification_read", token, { p_notification_id: uuidField(body.notificationId) }));
     }
     throw new Error("NOT_FOUND");
   } catch (error) { return errorResponse(error); }
