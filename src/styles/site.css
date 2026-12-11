@@ -187,8 +187,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .button-outline { background: transparent; color: var(--heading); border-color: var(--heading); }
 .button-outline:hover { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
 
+/* ---------- Home bands: full-bleed, touching, each its own background ---------- */
+.band { width: 100%; padding-block: clamp(3.5rem, 8vw, 7rem); }
+.band > .wrap { width: var(--wrap); margin-inline: auto; }
+.band-paper { background: var(--paper); }
+.band-sand { background: var(--sand); }
+.band-plum { background: var(--band-bg); color: var(--band-fg); }
+.band-plum :focus-visible { outline-color: var(--focus-on-dark); }
+
 /* ---------- Home hero ---------- */
-.hero { width: var(--wrap); margin: .5rem auto 0; display: grid; gap: 2rem; align-items: center; padding: 2.5rem 0 3rem; position: relative; }
+.hero { padding-top: clamp(1.5rem, 4vw, 4rem); }
+.hero-grid { display: grid; gap: 2rem; align-items: center; position: relative; }
 .hero-inner { position: relative; z-index: 1; }
 .hero h1 { max-width: 14ch; margin-bottom: 1.4rem; }
 .hero-lede { font-size: clamp(1.2rem, 3.4vw, 1.7rem); line-height: 1.5; max-width: 28ch; margin-bottom: 2rem; }
@@ -211,7 +220,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transition: transform .35s var(--ease), box-shadow .35s;
 }
 .program-area:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
-.program-area:nth-child(2) { background: var(--sand); color: var(--heading); }
+.program-area:nth-child(2) { background: var(--paper); color: var(--heading); }
 .program-area h2 { color: inherit; font-size: clamp(1.25rem, 2.2vw, 1.7rem); margin-bottom: 1rem; display: flex; align-items: center; }
 .program-summary { font-size: 1.12rem; line-height: 1.5; margin-bottom: 1.4rem; }
 .program-area ul { list-style: none; padding: 0; margin: 0 auto 1.8rem; text-align: left; font-size: 1.1rem; }
@@ -219,12 +228,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .program-area li::before { content: ""; position: absolute; left: 0; top: .85em; width: .42rem; height: .42rem; border-radius: 50%; background: currentColor; }
 .program-closing { margin: auto 0 0; padding-top: 1rem; font-style: italic; font-size: 1.08rem; }
 
-.closing-band { width: var(--wrap); margin: 1rem auto 0; background: var(--band-bg); color: var(--band-fg); padding: 4rem 1.5rem; text-align: center; border-radius: var(--radius-lg); }
+.closing-band { text-align: center; }
 .closing-band h2 { color: var(--band-fg); font-size: clamp(2rem, 8vw, 4.6rem); margin-bottom: .8rem; }
 .closing-band p { font-size: 1.25rem; margin: 0 auto 2rem; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--deep-bg); color: var(--petal); margin-top: 4rem; padding: 2.5rem 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.site-footer { background: var(--deep-bg); color: var(--petal); margin-top: 0; padding: 2.5rem 0; }
 .footer-inner { width: var(--wrap); margin: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
 .site-footer p { margin: 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
@@ -315,13 +324,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .desktop-nav { order: 0; width: auto; padding: 0; gap: .6rem; }
   .brand-mark { height: 58px; }
   .wordmark { font-size: 1.55rem; }
-  .hero { padding: 3.5rem 0 4.5rem; }
   .section-wrap { padding: 5rem 0; }
   .section-heading { grid-template-columns: 1fr auto; align-items: end; gap: 2rem; }
   .section-heading p { max-width: 32ch; }
   .program-grid { grid-template-columns: repeat(2, 1fr); }
   .program-area:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - .65rem); }
-  .closing-band { padding: 6rem 2rem; }
   .footer-inner { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; }
   .site-footer .handle { margin-left: auto; }
   .session-choice { flex-wrap: nowrap; align-items: center; }
@@ -332,7 +339,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- Laptop: two-column hero, three slides across, sidebar portal ---------- */
 @media (min-width: 960px) {
   :root { --arch: 230px; }
-  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 3rem; min-height: min(72vh, 760px); padding-block: 4rem 5rem; }
+  .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 3rem; min-height: min(62vh, 680px); }
   .hero-mark { width: min(100%, 460px); }
   .hero-handle { position: absolute; right: 0; bottom: 1.2rem; margin: 0; }
   .program-grid { grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
@@ -359,7 +366,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   :root { --wrap: min(100% - 6rem, 1560px); --arch: 260px; }
   body { font-size: 1.22rem; }
   .header-inner { min-height: 116px; }
-  .hero { min-height: min(74vh, 820px); }
+  .hero-grid { min-height: min(66vh, 760px); }
   .hero h1 { max-width: 12ch; }
   .hero-mark { width: min(100%, 560px); }
   .program-area { padding-inline: 3rem; padding-bottom: 3rem; }
