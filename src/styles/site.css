@@ -51,9 +51,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------- Logo ---------- */
 .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--plum); text-decoration: none; --mono-ink: var(--paper); }
 .brand-mark { height: 48px; width: auto; flex: none; }
-.wordmark { display: inline-flex; flex-direction: column; align-items: center; font-family: var(--font-display); line-height: .8; text-align: center; }
-.wordmark b { font-weight: 400; font-size: 1.35rem; letter-spacing: .09em; }
-.wordmark i { font-size: 1.15rem; margin: -.12em 0 -.1em; }
+.wordmark { display: inline-flex; flex-direction: column; align-items: center; font-family: var(--font-display); line-height: 1; text-align: center; font-size: 1.35rem; white-space: nowrap; }
+.wordmark b { display: block; font-weight: 400; font-size: 1em; line-height: .86; letter-spacing: .1em; margin-right: -.1em; }
+.wordmark i { display: block; font-size: .86em; line-height: 1.2; margin: .12em 0 .1em; letter-spacing: .01em; }
 .site-footer .brand, .portal-sidebar .brand { color: var(--petal); --mono-ink: var(--plum-deep); }
 
 /* ---------- Intro loader (2s, once per session) ---------- */
@@ -71,7 +71,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .loader-mark .mono-h path:nth-child(1) { animation-delay: .6s; }
 .loader-mark .mono-h path:nth-child(2) { animation-delay: .8s; }
 .loader-mark .mono-h path:nth-child(3) { animation-delay: 1.05s; animation-duration: .45s; }
-.loader-word { font-size: clamp(1.4rem, 5vw, 2.1rem); }
+.loader-word { font-size: clamp(1.6rem, 6vw, 2.4rem); }
 .loader-word b, .loader-word i { opacity: 0; animation: rise .55s var(--ease) forwards; }
 .loader-word b:first-child { animation-delay: 1.15s; }
 .loader-word i { animation-delay: 1.3s; }
@@ -234,8 +234,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .header-inner { flex-wrap: nowrap; padding-top: 0; min-height: 104px; }
   .desktop-nav { order: 0; width: auto; padding: 0; gap: .6rem; }
   .brand-mark { height: 58px; }
-  .wordmark b { font-size: 1.55rem; }
-  .wordmark i { font-size: 1.3rem; }
+  .wordmark { font-size: 1.55rem; }
   .hero { padding: 3.5rem 0 4.5rem; }
   .section-wrap { padding: 5rem 0; }
   .section-heading { grid-template-columns: 1fr auto; align-items: end; gap: 2rem; }
