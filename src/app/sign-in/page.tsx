@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
-import { Notice, PageIntro, PublicShell } from "@/components/site";
+import { PageIntro, PublicShell } from "@/components/site";
+import { GoogleSignIn } from "@/components/sign-in";
 export const metadata: Metadata = { title: "Sign in" };
-export default function SignIn() { return <PublicShell><div className="section-wrap narrow"><PageIntro title="Sign in"><p>Use your Google account to access your programs and messages.</p></PageIntro><button className="button" type="button" disabled aria-describedby="auth-status">Continue with Google</button><div id="auth-status"><Notice title="Sign-in is being connected"><span>Google sign-in will be available when the separate Her English Space authentication service is configured.</span></Notice></div></div></PublicShell>; }
+export default async function SignIn({ searchParams }: { searchParams: Promise<{ returnTo?: string }> }) { const { returnTo } = await searchParams; return <PublicShell><div className="section-wrap narrow"><PageIntro title="Sign in"><p>Use your Google account to access your programs and messages.</p></PageIntro><GoogleSignIn returnTo={returnTo} /></div></PublicShell>; }

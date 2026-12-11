@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Role } from "@/contracts/domain";
-import { Brand, Notice } from "@/components/site";
+import { Brand } from "@/components/site";
+import { PortalLive } from "@/components/portal-live";
 
 type Area = { label: string; href: string; description: string; emptyTitle: string; emptyBody: string };
 const areas: Record<Role, Area[]> = {
@@ -32,5 +33,5 @@ const areas: Record<Role, Area[]> = {
 export function PortalPage({ role, section }: { role: Role; section?: string }) {
   const navigation = areas[role];
   const current = navigation.find((area) => area.href === `/${role}${section ? `/${section}` : ""}`) ?? navigation[0];
-  return <div className="portal"><a className="skip-link" href="#portal-content">Skip to content</a><aside className="portal-sidebar"><Brand /><p className="portal-role">{role === "student" ? "Student space" : role === "teacher" ? "Teacher space" : "Admin space"}</p><nav aria-label={`${role} navigation`}>{navigation.map((area) => <Link key={area.href} href={area.href} aria-current={area.href === current.href ? "page" : undefined}>{area.label}</Link>)}</nav><Link className="back-link" href="/">Visit public site</Link></aside><div className="portal-main"><header className="portal-top"><span>Her English Space</span><Link href="/sign-in">Sign in</Link></header><main id="portal-content"><div className="portal-intro"><h1>{current.label}</h1><p>{current.description}</p></div><Notice title="Account connection pending"><span>Live account data and actions will be available after sign-in and role permissions are connected.</span></Notice><section className="portal-empty"><h2>{current.emptyTitle}</h2><p>{current.emptyBody}</p>{role === "student" && <Link className="button" href="/offerings">Explore programs</Link>}</section></main></div></div>;
+  return <div className="portal"><a className="skip-link" href="#portal-content">Skip to content</a><aside className="portal-sidebar"><Brand /><p className="portal-role">{role === "student" ? "Student space" : role === "teacher" ? "Teacher space" : "Admin space"}</p><nav aria-label={`${role} navigation`}>{navigation.map((area) => <Link key={area.href} href={area.href} aria-current={area.href === current.href ? "page" : undefined}>{area.label}</Link>)}</nav><Link className="back-link" href="/">Visit public site</Link></aside><div className="portal-main"><header className="portal-top"><span>Her English Space</span><Link href="/sign-in">Sign in</Link></header><main id="portal-content"><div className="portal-intro"><h1>{current.label}</h1><p>{current.description}</p></div><PortalLive role={role} section={section} emptyTitle={current.emptyTitle} emptyBody={current.emptyBody} /></main></div></div>;
 }
