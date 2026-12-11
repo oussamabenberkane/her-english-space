@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PublicShell } from "@/components/site";
-import { ProgramAreas } from "@/components/programs";
+import { ProgramAreas, programAreas } from "@/components/programs";
 import { Monogram } from "@/components/logo";
 
 export default function Home() {
@@ -13,8 +13,12 @@ export default function Home() {
           <p className="hero-lede">Learning opportunities designed to help women learn, communicate, connect and grow.</p>
           <Link className="button" href="/offerings">Explore what we offer</Link>
         </div>
-        <Monogram className="hero-mark" />
-        <span className="handle hero-handle">@herenglishspace</span>
+        <aside className="hero-slide" aria-label="Learning areas">
+          <Monogram className="slide-mark" />
+          <p className="slide-title">Our programs</p>
+          <ul>{programAreas.map((area) => <li key={area.title}><Link href="/offerings">{area.title}</Link></li>)}</ul>
+          <span className="handle">@herenglishspace</span>
+        </aside>
        </div>
       </section>
       <section className="band band-sand" id="programs">

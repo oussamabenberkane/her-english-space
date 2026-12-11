@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Monogram } from "@/components/logo";
 
 // Order and wording follow the public Instagram program carousel (see content/verified/ledger.md).
 export const programAreas = [
@@ -8,7 +9,7 @@ export const programAreas = [
 ] as const;
 
 export function ProgramAreas() {
-  return <div className="program-grid">{programAreas.map((area) => <section className="program-area" key={area.title}><h2>{area.title}</h2><p className="program-summary">{area.summary}</p><ul>{area.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul><p className="program-closing">{area.closing}</p></section>)}</div>;
+  return <div className="program-grid">{programAreas.map((area) => <section className="program-area" key={area.title}><h2>{area.title}</h2><p className="program-summary">{area.summary}</p><ul>{area.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul><p className="program-closing">{area.closing}</p><div className="slide-foot"><Monogram className="slide-mark" /><span className="handle">@herenglishspace</span></div></section>)}</div>;
 }
 
 export function NoOfferings() {
