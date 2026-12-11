@@ -7,24 +7,28 @@ The Next.js route at `/api/[...path]` accepts a Supabase access token in `Author
 | GET | `/api/offerings` | none | public, published only |
 | GET | `/api/offerings/{id}/sessions` | none | public, published only |
 | GET | `/api/teacher/offerings` | none | signed-in teacher's listings |
+| GET | `/api/teacher/sessions` | none | teacher's sessions with live seat counts |
+| GET | `/api/teacher/bookings` | none | teacher's related bookings and conversation IDs |
 | POST | `/api/offerings` | `type`, `title`, `description`, `sourceUrl?`, `verificationNotes?` | teacher |
 | PATCH | `/api/offerings/{id}` | `title`, `description`, `sourceUrl?`, `verificationNotes?` | owning teacher; returns listing to draft |
 | POST | `/api/offerings/{id}/sessions` | `startsAt`, `endsAt`, `timezone`, `capacity`, `locationOrMethod?` | owning teacher, draft listing |
 | PATCH | `/api/sessions/{id}` | same fields, or `{ "cancel": true }` | owning teacher, draft listing, no active bookings |
 | POST | `/api/offerings/{id}/submit` | `{}` | owning teacher |
 | GET | `/api/admin/submissions` | none | admin |
+| GET | `/api/admin/payments` | none | admin; up to 200 awaiting or confirmed bookings with payment review fields |
 | POST | `/api/offerings/{id}/review` | `{ "approve": true/false }` | admin |
 | POST | `/api/bookings` | `sessionId` | student; capacity-safe reservation |
 | GET | `/api/bookings` | none | own or related bookings per database policy |
 | POST | `/api/bookings/{id}/confirm-payment` | `reference`, optional `amountMinor`, `currency`, `method` | admin |
 | GET/POST | `/api/conversations/{id}/messages` | POST: `body` | participant or admin |
+| GET | `/api/conversations` | none | own, related, or admin conversations |
 | GET | `/api/notifications` | none | recipient |
 | PATCH | `/api/notifications/read` | `notificationId` | recipient |
 | GET | `/api/auth/profile` | none | signed-in user |
 | POST | `/api/invitations` | `email`, `role` | admin; returns a one-time raw token to deliver privately |
 | POST | `/api/invitations/accept` | `token` | invited, verified-email user |
 
-Public offerings, bookings, sessions, and profile endpoints return the shared camel-case shapes. Teacher/admin management and message/notification responses currently use database snake-case fields; adapt those at the UI boundary until the shared contract expands.
+Public offerings, bookings, sessions, profile, and dashboard read endpoints return camel-case fields. Teacher/admin mutation and message/notification responses currently use database snake-case fields; adapt those at the UI boundary until the shared contract expands.
 
 ## Invitation and first admin
 

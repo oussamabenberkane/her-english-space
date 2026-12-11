@@ -16,9 +16,25 @@ export async function GET(request: NextRequest, context: Context) {
       const profile = await rpc("current_profile", token, {}) as Record<string, unknown>;
       return ok(await db(`offerings?teacher_id=eq.${uuidField(profile.id)}&select=id,type,title,description,status,image_url,source_url,verification_notes,created_at,updated_at&order=created_at.desc`, token));
     }
+    if (path.length === 2 && path[0] === "teacher" && path[1] === "sessions") {
+      requireToken(request);
+      return ok(await rpc("teacher_sessions", token, {}));
+    }
+    if (path.length === 2 && path[0] === "teacher" && path[1] === "bookings") {
+      requireToken(request);
+      return ok(await rpc("teacher_bookings", token, {}));
+    }
     if (path.length === 2 && path[0] === "admin" && path[1] === "submissions") {
       requireToken(request);
       return ok(await rpc("admin_submissions", token, {}));
+    }
+    if (path.length === 2 && path[0] === "admin" && path[1] === "payments") {
+      requireToken(request);
+      return ok(await rpc("admin_payment_review", token, {}));
+    }
+    if (path.length === 1 && path[0] === "conversations") {
+      requireToken(request);
+      return ok(await rpc("my_conversations", token, {}));
     }
     if (path.length === 1 && path[0] === "notifications") {
       requireToken(request);
