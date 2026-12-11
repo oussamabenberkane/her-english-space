@@ -73,6 +73,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="cta" id="join">
+        <div className="eyebrow">Your next chapter</div>
+        <h2>Make space for <em>you.</em></h2>
+        <p>Start a conversation with Her English Space and discover what your next learning journey could look like.</p>
+        <a className="button" href="https://www.instagram.com/herenglishspace/" target="_blank" rel="noopener noreferrer">Connect on Instagram ↗</a>
+      </section>
+
       <section className="section" id="help">
         <div className="wrap">
           <div className="intro reveal">
@@ -83,13 +90,6 @@ export default function Home() {
             {faqs.map((item) => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}
           </div>
         </div>
-      </section>
-
-      <section className="cta" id="join">
-        <div className="eyebrow">Your next chapter</div>
-        <h2>Make space for <em>you.</em></h2>
-        <p>Start a conversation with Her English Space and discover what your next learning journey could look like.</p>
-        <a className="button" href="https://www.instagram.com/herenglishspace/" target="_blank" rel="noopener noreferrer">Connect on Instagram ↗</a>
       </section>
     </PublicShell>
   );
