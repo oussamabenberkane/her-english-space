@@ -3,7 +3,7 @@ import { PublicShell } from "@/components/site";
 import { ProgramAreas } from "@/components/programs";
 import { Reveal } from "@/components/reveal";
 
-const ribbon = ["Learn with curiosity", "Speak with confidence", "Grow together", "Make space for yourself"];
+const ribbon = ["Make space for yourself", "Learn with curiosity", "Speak with confidence", "Grow together"];
 const faqs = [
   { q: "What is Her English Space?", a: "A learning space for women focused on English, communication and personal and professional development." },
   { q: "What can I learn?", a: "Explore speaking and writing clubs, English courses, grammar and pronunciation workshops, public speaking and confidence building." },
@@ -33,13 +33,16 @@ export default function Home() {
             <div className="float"><small>A little reminder</small>Your voice matters.</div>
           </div>
         </div>
-      </section>
-
-      <div className="ribbon" aria-hidden="true">
-        <div className="ribbon-inner">
-          {[0, 1, 2, 3].flatMap((round) => ribbon.map((text) => <span key={`${round}-${text}`}>{text} ✳</span>))}
+        <div className="ribbon" aria-label={ribbon.join(". ")}>
+          <div className="ribbon-inner" aria-hidden="true">
+            {[0, 1, 2, 3].map(round => (
+              <div className="ribbon-group" key={round}>
+                {ribbon.map(text => <span key={text}>✳ {text}</span>)}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
       <section className="section" id="programs">
         <div className="wrap">
